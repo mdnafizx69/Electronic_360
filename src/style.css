@@ -1,0 +1,465 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    overflow-x: hidden;
+  }
+
+  /* Bangla mode: prefer Hind Siliguri for both body and display text */
+  html[lang='bn'] body {
+    font-family: 'Hind Siliguri', 'Inter', 'Noto Sans Bengali', sans-serif;
+    line-height: 1.7;
+  }
+  html[lang='bn'] .font-display {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+  }
+  html[lang='bn'] .tracking-tight,
+  html[lang='bn'] .tracking-wide,
+  html[lang='bn'] .tracking-wider,
+  html[lang='bn'] .tracking-\[0\.14em\],
+  html[lang='bn'] .tracking-\[0\.16em\] {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.2);
+    color: #1e3a8a;
+  }
+  html.dark ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: #ecfeff;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid rgba(59, 130, 246, 0.9);
+    outline-offset: 2px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* Custom scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.55);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.32);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow-blue active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:text-blue-700 hover:shadow-md active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-cyan-500/60 dark:hover:text-cyan-300;
+  }
+
+  .btn-whatsapp {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-20px_rgba(16,185,129,0.55)] active:translate-y-0;
+  }
+
+  /* ---------- Cards / surfaces ---------- */
+  .card-base {
+    @apply rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .glass {
+    @apply border border-white/60 bg-white/70 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/70;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/80 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-700 backdrop-blur dark:border-blue-800/60 dark:bg-blue-950/40 dark:text-cyan-300;
+  }
+
+  /* ---------- Header / nav ---------- */
+  .site-header {
+    @apply sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl transition-shadow duration-300 dark:border-slate-800/70 dark:bg-slate-950/80;
+  }
+  .site-header.is-scrolled {
+    @apply shadow-[0_10px_40px_-20px_rgba(15,23,42,0.35)];
+  }
+
+  .nav-link {
+    @apply relative rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-300 dark:hover:text-cyan-400;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  .nav-link.is-active {
+    @apply text-blue-600 dark:text-cyan-400;
+  }
+
+  .icon-btn {
+    @apply relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-600 transition-all duration-200 hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-cyan-500/60 dark:hover:text-cyan-300;
+  }
+
+  .announce-bar {
+    @apply relative z-[60] overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 text-white;
+  }
+  .announce-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.18) 45%, transparent 70%);
+    transform: translateX(-100%);
+    animation: announce-shine 5.5s ease-in-out infinite;
+  }
+
+  /* ---------- Form fields ---------- */
+  .field-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-sm outline-none transition-all duration-200 placeholder:font-normal placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400/20;
+  }
+  .field-input.is-invalid {
+    @apply border-rose-400 ring-2 ring-rose-400/20 dark:border-rose-500;
+  }
+
+  .choice-card {
+    @apply relative flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition-all duration-200 hover:border-blue-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-cyan-500/60;
+  }
+  .choice-card:has(input:focus-visible) {
+    outline: 2px solid rgba(59, 130, 246, 0.9);
+    outline-offset: 2px;
+  }
+  .choice-card.is-selected {
+    @apply border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/15 dark:border-cyan-400 dark:bg-cyan-950/25 dark:ring-cyan-400/20;
+  }
+
+  /* ---------- Overlays: modals + drawers ---------- */
+  .overlay {
+    @apply pointer-events-none invisible fixed inset-0 z-[80] flex items-center justify-center p-0 opacity-0 transition-[opacity,visibility] duration-300 sm:p-6;
+  }
+  .overlay.is-open {
+    @apply pointer-events-auto visible opacity-100;
+  }
+  .overlay-backdrop {
+    @apply absolute inset-0 bg-slate-950/60 backdrop-blur-sm;
+  }
+  .modal-panel {
+    @apply relative max-h-[92vh] w-full max-w-2xl translate-y-4 scale-[0.97] overflow-hidden rounded-none border border-slate-200 bg-white shadow-2xl transition-all duration-300 ease-out dark:border-slate-800 dark:bg-slate-900 sm:rounded-3xl;
+  }
+  .overlay.is-open .modal-panel {
+    @apply translate-y-0 scale-100;
+  }
+  .drawer-panel {
+    @apply translate-x-full shadow-2xl transition-transform duration-300 ease-out;
+  }
+  .overlay.is-open .drawer-panel {
+    @apply translate-x-0;
+  }
+  #productModal {
+    z-index: 100;
+  }
+  #cartDrawer,
+  #wishlistDrawer {
+    z-index: 95;
+  }
+  #checkoutModal,
+  #accountModal {
+    z-index: 90;
+  }
+
+  /* ---------- Toasts ---------- */
+  .toast-item {
+    animation: toast-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .toast-out {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  /* ---------- Hero slide entrance ---------- */
+  .hero-slide-in {
+    animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-slide-in:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+}
+
+/* ==========================================================================
+   Effects: spotlight + 3D tilt + scroll reveal (pointer devices only)
+   ========================================================================== */
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(56, 189, 248, 0.16)),
+    transparent 62%
+  );
+}
+.btn-primary.spotlight::before,
+.btn-whatsapp.spotlight::before,
+.btn-secondary.spotlight::before {
+  background: radial-gradient(
+    150px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.38),
+    transparent 65%
+  );
+}
+.btn-secondary.spotlight::before {
+  background: radial-gradient(
+    150px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.16),
+    transparent 65%
+  );
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+.tilt.is-tilting {
+  transition: transform 0.08s linear, box-shadow 0.35s ease;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tilt,
+  .tilt.is-tilting {
+    transform: none !important;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* ==========================================================================
+   Marquee (trusted brands)
+   ========================================================================== */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 3rem;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes badge-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes announce-shine {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-float {
+  animation: float 5.5s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+.badge-pulse {
+  animation: badge-pulse 0.45s ease-out;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tilt,
+  .tilt.is-tilting {
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+  }
+  .announce-bar::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print (order confirmation friendly)
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .announce-bar,
+  #whatsappFloat,
+  #toastContainer,
+  #cartDrawer,
+  #wishlistDrawer {
+    display: none !important;
+  }
+}
